@@ -1,0 +1,16 @@
+workflows:
+  pin-generator:
+    name: Node PIN Generator
+
+    environment:
+      node: 18
+
+    scripts:
+      - name: Install dependencies
+        script: npm install
+
+      - name: Run server test
+        script: timeout 5s node index.js || true
+
+    artifacts:
+      - index.js
